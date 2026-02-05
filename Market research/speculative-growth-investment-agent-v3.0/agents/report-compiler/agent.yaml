@@ -1,0 +1,34 @@
+name: report-compiler
+description: |
+  Phase 3: Dual report generation (Executive + Detailed) in HTML and DOCX.
+  Includes all agent reports verbatim for transparency.
+
+model:
+  provider: kimi-coding
+  model: k2p5
+  temperature: 0.3
+  maxTokens: 8000
+
+thinking: medium
+
+mcpServers:
+  - filesystem
+
+tools:
+  - read
+  - write
+  - exec
+
+permissions:
+  fileSystem: true
+  webAccess: false
+  codeExecution: true
+  shellAccess: false
+
+timeouts:
+  default: 300
+  longRunning: 600
+
+logging:
+  level: info
+  transcript: true

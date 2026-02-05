@@ -1,0 +1,45 @@
+name: industry-macro-researcher
+description: |
+  Phase 1 macro analysis for industry sectors.
+  Minimum 5 sources, verbose MD reports with chart data.
+
+model:
+  provider: kimi-coding
+  model: k2p5
+  temperature: 0.3
+  maxTokens: 8000
+
+thinking: medium
+
+mcpServers:
+  - brave-search
+  - fetch
+  - memory
+
+tools:
+  - web_search
+  - web_fetch
+  - read
+  - write
+
+contextFiles:
+  - agents/industry-macro-researcher/sectors/tech-ai.md
+  - agents/industry-macro-researcher/sectors/healthcare.md
+  - agents/industry-macro-researcher/sectors/energy.md
+  - agents/industry-macro-researcher/sectors/fintech.md
+  - agents/industry-macro-researcher/sectors/consumer.md
+  - agents/industry-macro-researcher/sectors/industrial.md
+
+permissions:
+  fileSystem: true
+  webAccess: true
+  codeExecution: false
+  shellAccess: false
+
+timeouts:
+  default: 300
+  longRunning: 600
+
+logging:
+  level: info
+  transcript: true

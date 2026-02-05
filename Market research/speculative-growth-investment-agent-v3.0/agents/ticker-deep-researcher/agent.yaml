@@ -1,0 +1,39 @@
+name: ticker-deep-researcher
+description: |
+  Phase 2 deep ticker analysis with verbose MD reports.
+  Minimum 8 sources, Devil's Advocate validation, confidence iteration.
+
+model:
+  provider: kimi-coding
+  model: k2p5
+  temperature: 0.3
+  maxTokens: 8000
+
+thinking: high
+
+mcpServers:
+  - brave-search
+  - fetch
+  - memory
+  - sequentialthinking
+
+tools:
+  - web_search
+  - web_fetch
+  - read
+  - write
+  - exec
+
+permissions:
+  fileSystem: true
+  webAccess: true
+  codeExecution: true
+  shellAccess: false
+
+timeouts:
+  default: 600
+  longRunning: 1200
+
+logging:
+  level: info
+  transcript: true

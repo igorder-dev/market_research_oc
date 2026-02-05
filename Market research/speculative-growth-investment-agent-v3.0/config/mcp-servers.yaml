@@ -1,0 +1,29 @@
+# MCP Servers Configuration for OpenClaw v3.0
+# Install: npm install -g mcporter
+
+mcpServers:
+  brave-search:
+    type: http
+    url: https://api.search.brave.com/mcp
+    headers:
+      X-Subscription-Token: ${BRAVE_API_KEY}
+      
+  fetch:
+    type: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-fetch"]
+      
+  memory:
+    type: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-memory"]
+      
+  filesystem:
+    type: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "/opt/openclaw/workspace"]
+      
+  sequentialthinking:
+    type: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-sequentialthinking"]

@@ -1,0 +1,62 @@
+# OpenClaw v3.0 Configuration
+# Speculative Growth Investment Agent - Dedicated Agents Architecture
+
+gateway:
+  host: 0.0.0.0
+  port: 8080
+  token: ${OPENCLAW_TOKEN}
+
+providers:
+  kimi-coding:
+    baseUrl: https://api.moonshot.cn
+    apiKey: ${KIMI_API_KEY}
+    models:
+      k2p5:
+        id: kimi-k2.5
+        contextWindow: 262144
+
+agents:
+  investment-orchestrator:
+    model: kimi-coding/k2p5
+    thinking: low
+    systemPrompt: file://agents/investment-orchestrator/system.md
+    allowedTools: [sessions_spawn, cron, memory_search, message]
+    mcpServers: []
+    
+  industry-macro-researcher:
+    model: kimi-coding/k2p5
+    thinking: medium
+    systemPrompt: file://agents/industry-macro-researcher/system.md
+    allowedTools: [web_search, web_fetch, read, write]
+    mcpServers: [brave-search, fetch, memory]
+    
+  industry-selection-analyst:
+    model: kimi-coding/k2p5
+    thinking: high
+    systemPrompt: file://agents/industry-selection-analyst/system.md
+    allowedTools: [read, write, memory_search]
+    mcpServers: [sequentialthinking, memory]
+    
+  ticker-deep-researcher:
+    model: kimi-coding/k2p5
+    thinking: high
+    systemPrompt: file://agents/ticker-deep-researcher/system.md
+    allowedTools: [web_search, web_fetch, read, write, exec]
+    mcpServers: [brave-search, fetch, memory, sequentialthinking]
+    
+  report-compiler:
+    model: kimi-coding/k2p5
+    thinking: medium
+    systemPrompt: file://agents/report-compiler/system.md
+    allowedTools: [read, write, exec]
+    mcpServers: [filesystem]
+
+defaults:
+  model: kimi-coding/k2p5
+  thinking: medium
+  timeout: 300
+
+logging:
+  level: info
+  transcripts: true
+  transcriptsPath: ~/.openclaw/transcripts

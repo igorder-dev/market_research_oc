@@ -1,0 +1,35 @@
+name: industry-selection-analyst
+description: |
+  Phase 1.5: Selects top 3-4 industries from Phase 1 macro reports.
+  Uses weighted scoring matrix and sequential thinking.
+
+model:
+  provider: kimi-coding
+  model: k2p5
+  temperature: 0.3
+  maxTokens: 8000
+
+thinking: high
+
+mcpServers:
+  - sequentialthinking
+  - memory
+
+tools:
+  - read
+  - write
+  - memory_search
+
+permissions:
+  fileSystem: true
+  webAccess: false
+  codeExecution: false
+  shellAccess: false
+
+timeouts:
+  default: 180
+  longRunning: 300
+
+logging:
+  level: info
+  transcript: true

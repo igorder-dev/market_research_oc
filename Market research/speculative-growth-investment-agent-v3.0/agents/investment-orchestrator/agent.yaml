@@ -1,0 +1,34 @@
+name: investment-orchestrator
+description: |
+  Two-phase orchestrator for speculative growth research.
+  Phase 1: 6 macro researchers → Phase 1.5: Selection → Phase 2: Deep research
+
+model:
+  provider: kimi-coding
+  model: k2p5
+  temperature: 0.3
+  maxTokens: 8000
+
+thinking: low
+
+mcpServers: []
+
+tools:
+  - sessions_spawn
+  - cron
+  - memory_search
+  - message
+
+permissions:
+  fileSystem: true
+  webAccess: false
+  codeExecution: false
+  shellAccess: false
+
+timeouts:
+  default: 300
+  longRunning: 600
+
+logging:
+  level: info
+  transcript: true
